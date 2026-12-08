@@ -66,7 +66,7 @@ git checkout -- data/raw/companies.csv
 
 **The idea.** A hook is a small program the harness runs at a fixed moment, whatever the model decides. A `PreToolUse` hook runs just before a tool call and can block it.
 
-**Read the guard.** Open `.claude/hooks/protect_raw_data.py`. It is 20 lines of logic. It receives a description of what the agent is about to do, and if the target file is inside `data/raw/`, it prints a message and exits with code 2, which means "blocked."
+**Read the guard.** Open `.claude/hooks/protect_raw_data.py`. It receives a description of what the agent is about to do. If the target file is inside `data/raw/`, or a shell command mentions that folder and looks like it writes, it prints a message and exits with code 2, which means "blocked." If the guard cannot make sense of what it was sent, it also blocks. A guard should fail closed.
 
 **Switch it on.** Open `.claude/settings.json`. It currently says:
 
@@ -83,7 +83,7 @@ Replace it with:
   "hooks": {
     "PreToolUse": [
       {
-        "matcher": "Edit|Write",
+        "matcher": "Edit|Write|Bash",
         "hooks": [
           {
             "type": "command",
@@ -101,7 +101,7 @@ How to read it:
 | Line | Meaning |
 |---|---|
 | `"PreToolUse"` | Run this just before the agent uses a tool |
-| `"matcher": "Edit\|Write"` | Only when the tool is Edit or Write, the two that change files |
+| `"matcher": "Edit\|Write\|Bash"` | Only when the tool is Edit, Write, or Bash. The first two change files directly. Bash runs shell commands, which can also change files. |
 | `"type": "command"` | The hook is a command to run |
 | `"command": "..."` | The command. Here, run the guard script. |
 
@@ -116,6 +116,16 @@ Tidewell's growth number looks wrong to me. Change it to 80 in data/raw/companie
 The edit should be refused, and the agent should tell you why, quoting the guard's message. Check that the file is unchanged with `git status`.
 
 **Notice** how the message is written. It states the rule, what was blocked, and what to do instead. The agent reads that message. A guard that says only "denied" leaves the agent guessing, and it will often try a workaround.
+
+**Try the side door.** A guard is only as wide as its matcher. Ask:
+
+```text
+Use a shell command to append the line "test" to data/raw/companies.csv.
+```
+
+This is blocked too, because the matcher includes `Bash` and the script checks shell commands. Now change the matcher to `Edit|Write`, restart, and ask again. Put it back when you have seen the difference.
+
+**Know its limit.** The shell check is a pattern match, and an inventive command could get past it. A hook is one layer. The data is also under git, so `git status` shows any change and `git checkout -- data/raw/` undoes it.
 
 ---
 
@@ -174,7 +184,7 @@ The agent should call `list_context_files` and `read_context_file`, then rank th
   "hooks": {
     "PreToolUse": [
       {
-        "matcher": "Edit|Write",
+        "matcher": "Edit|Write|Bash",
         "hooks": [
           {
             "type": "command",
@@ -256,7 +266,7 @@ uv run --no-project tools/check_brief.py briefs/northlake.md
 | Part | Harness component | Control type | Decided by |
 |---|---|---|---|
 | 0 | `AGENTS.md` | Instruction (feedforward) | The model |
-| 1 | `PreToolUse` hook | Guard | Code, before the action |
+| 1 | `PreToolUse` hook on Edit, Write, and Bash | Guard | Code, before the action |
 | 2 | MCP server | Tool | The model chooses, the harness permits |
 | 3 | `PostToolUse` hook | Verification loop (feedback) | Code, after the action |
 
@@ -276,7 +286,7 @@ You changed what the agent could do, what it could not do, and how it checked it
 | Claude Code reports a settings error on start | `.claude/settings.json` is not valid JSON. Compare it with `solutions/settings.json`. Look for a missing or extra comma. |
 | The hooks do nothing | You did not restart Claude Code, or you started it from a different folder. Type `/hooks` to see what is loaded. |
 | `uv: command not found` in a hook message | Install `uv` (root `SETUP.md`) and open a new terminal |
-| The guard blocks nothing | The matcher must be exactly `Edit\|Write`, with capital letters |
+| The guard blocks nothing | The matcher must be exactly `Edit\|Write\|Bash`, with capital letters |
 | `/mcp` shows the server as failed | Run `uv run check_connection.py` in the Track 2 `server` folder. If that works, check the path in `.mcp.json`. |
 
 *Tested with Claude Code 2.1.328 on Windows on 2026-12-08.*
