@@ -1,0 +1,140 @@
+# Setup
+
+One-time setup for all three tracks. Allow 20 minutes.
+
+*Install commands checked against each tool's own documentation on 2026-12-08.*
+
+## What you are installing, and why
+
+| Tool | What it is | Needed for |
+|---|---|---|
+| **A terminal** | The window where you type commands. Already on your computer. | Everything |
+| **git** | Downloads this repo and tracks changes to files | Everything |
+| **uv** | Runs the Python programs in this repo. It installs the right Python version for you, so you do not need to install Python yourself. | Tracks 2 and 3 |
+| **An agent tool** | The AI you will work with | Everything |
+| **A text editor** | For reading and editing files. VS Code is free and works well. | Everything |
+
+## Step 1: Open a terminal
+
+- **macOS:** press Cmd+Space, type `Terminal`, press Enter.
+- **Windows:** press the Windows key, type `PowerShell`, press Enter.
+
+You type a command, press Enter, and read what comes back. When a guide shows a block of commands, run them one line at a time.
+
+## Step 2: Install git
+
+Check whether you already have it:
+
+```bash
+git --version
+```
+
+If that prints a version number, skip ahead. If not:
+
+- **macOS:** run `xcode-select --install` and accept the prompt.
+- **Windows:** run `winget install --id Git.Git -e`, then close and reopen PowerShell. This also installs Git Bash, which Claude Code uses on Windows.
+
+## Step 3: Install uv
+
+```bash
+# macOS
+curl -LsSf https://astral.sh/uv/install.sh | sh
+```
+
+```powershell
+# Windows PowerShell
+powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
+```
+
+**Close the terminal and open a new one.** Then check:
+
+```bash
+uv --version
+```
+
+## Step 4: Get the repo
+
+```bash
+git clone https://github.com/Center-For-p/AI-Training-Workshop-Materials.git
+cd AI-Training-Workshop-Materials
+```
+
+No GitHub account is needed to download it. To see the files without git, use the green **Code** button on the repository page and choose **Download ZIP**.
+
+## Step 5: Confirm Python runs
+
+```bash
+cd tracks/02-personal-context-mcp/server
+uv run pytest
+```
+
+The first run takes a minute while `uv` downloads what it needs. You should see `9 passed`. Then go back to the repo root:
+
+```bash
+cd ../../..
+```
+
+## Step 6: Choose and install an agent tool
+
+You need one. Pick by how you like to work.
+
+| Tool | What it is | Cost | Works for |
+|---|---|---|---|
+| **Claude Desktop or claude.ai** | A chat app with Projects | Free plan available | Track 1 (Option A), Track 2 |
+| **Claude Code** | An agent in your terminal that reads and writes files in a folder | Needs a paid Claude plan or an API account | All three tracks. **Required for the Track 3 exercise.** |
+| **ChatGPT** | A chat app with Projects | Free plan available | Track 1 (Option A). Track 2 needs a workspace plan. |
+| **Codex** | OpenAI's terminal agent | Needs a paid ChatGPT plan or an API account | Tracks 1 and 3 as a second harness |
+
+**Our recommendation:** install Claude Desktop and Claude Code. Together they cover every exercise in the repo.
+
+### Claude Desktop
+
+Download it from [claude.ai/download](https://claude.ai/download) and sign in.
+
+### Claude Code
+
+```bash
+# macOS
+curl -fsSL https://claude.ai/install.sh | bash
+```
+
+```powershell
+# Windows PowerShell
+irm https://claude.ai/install.ps1 | iex
+```
+
+Open a new terminal, then:
+
+```bash
+claude --version
+claude
+```
+
+The first run walks you through signing in. Type `/exit` to leave.
+
+### Codex (optional)
+
+Codex installs through npm, which comes with [Node.js](https://nodejs.org). If you have Node.js:
+
+```bash
+npm install -g @openai/codex
+```
+
+## Step 7: Install a text editor (optional but recommended)
+
+Download [VS Code](https://code.visualstudio.com). To open this repo in it, choose **File**, then **Open Folder**.
+
+## Which account are you signed in to?
+
+Before you load anything personal into an AI tool, check whether you are using a personal account or one provided by Booth or an employer. They have different data terms and different rules about what you may connect. When in doubt, use a personal account for personal context and ask Booth IT before connecting university systems.
+
+## Troubleshooting
+
+| What you see | What to do |
+|---|---|
+| `command not found` right after installing something | Close the terminal and open a new one. New tools are only visible to terminals opened after the install. |
+| `uv run pytest` reports failures | Copy the full output and send it to CAAI. Do not try to fix the code. |
+| Windows says running scripts is disabled | Use the exact PowerShell commands above, which include the setting that permits the installer. |
+| `git clone` says "repository not found" | Check the address for typos. It is case sensitive. |
+| Claude Code will not start on Windows | Confirm Git for Windows is installed (Step 2), then open a new terminal. |
+| You are behind a Booth or corporate network and downloads fail | Try again off VPN, or on a personal network. |

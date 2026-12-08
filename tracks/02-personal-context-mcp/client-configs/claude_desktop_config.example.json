@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "personal-context": {
+      "command": "uv",
+      "args": [
+        "--directory",
+        "/FULL/PATH/TO/AI-Training-Workshop-Materials/tracks/02-personal-context-mcp/server",
+        "run",
+        "server.py"
+      ],
+      "env": {
+        "PORTFOLIO_DIR": "/FULL/PATH/TO/your/context-portfolio"
+      }
+    }
+  }
+}

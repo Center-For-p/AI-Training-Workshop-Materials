@@ -1,0 +1,4 @@
+# Keep line endings consistent so scripts run on macOS, Linux, and Windows.
+* text=auto
+*.sh text eol=lf
+*.py text eol=lf
