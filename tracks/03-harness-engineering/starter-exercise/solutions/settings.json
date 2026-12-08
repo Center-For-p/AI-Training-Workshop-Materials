@@ -6,7 +6,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "uv run --no-project .claude/hooks/protect_raw_data.py"
+            "command": "uv run --no-project \"$CLAUDE_PROJECT_DIR/.claude/hooks/protect_raw_data.py\""
           }
         ]
       }
@@ -17,7 +17,16 @@
         "hooks": [
           {
             "type": "command",
-            "command": "uv run --no-project tools/check_brief.py --hook"
+            "command": "uv run --no-project \"$CLAUDE_PROJECT_DIR/tools/check_brief.py\" --hook"
+          }
+        ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "uv run --no-project \"$CLAUDE_PROJECT_DIR/.claude/hooks/check_raw_unchanged.py\""
           }
         ]
       }

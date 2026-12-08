@@ -1,8 +1,8 @@
 # Starter exercise: modify a harness you did not build
 
-**Time:** 60 to 75 minutes. **You need:** Claude Code and `uv` (see the root `SETUP.md`). No coding experience required. You will edit one settings file and add about ten lines to one Python file, with every line explained.
+**Time:** 75 to 90 minutes. **You need:** Claude Code and `uv` (see the root `SETUP.md`). No coding experience required. You will edit one settings file and add about ten lines to one Python file, with every line explained.
 
-You are not building an agent here. You are taking an existing harness, Claude Code, and changing how it behaves in three ways: a guard, a custom tool, and a verification loop. Those three changes cover most of what "configuring a harness" means in practice.
+You are not building an agent here. You are taking an existing harness, Claude Code, and changing how it behaves in four ways: a guard, a custom tool, a verification loop, and a check on results. Those changes cover most of what "configuring a harness" means in practice.
 
 ## The setup
 
@@ -16,6 +16,7 @@ starter-exercise/
   tools/check_brief.py           a checker for finished briefs (a sensor)
   .claude/settings.json          the harness configuration. You will edit this.
   .claude/hooks/protect_raw_data.py   a guard, written but not yet switched on
+  .claude/hooks/check_raw_unchanged.py   a second layer for Part 4, also not yet switched on
   solutions/                     finished versions, if you get stuck
 ```
 
@@ -27,6 +28,8 @@ claude
 ```
 
 If Claude Code asks whether you trust the folder, say yes.
+
+Run this exercise from a cloned copy of the repo, not a ZIP download. Parts 0 and 4 use git to restore and check the data.
 
 ---
 
@@ -87,7 +90,7 @@ Replace it with:
         "hooks": [
           {
             "type": "command",
-            "command": "uv run --no-project .claude/hooks/protect_raw_data.py"
+            "command": "uv run --no-project \"$CLAUDE_PROJECT_DIR/.claude/hooks/protect_raw_data.py\""
           }
         ]
       }
@@ -104,6 +107,8 @@ How to read it:
 | `"matcher": "Edit\|Write\|Bash"` | Only when the tool is Edit, Write, or Bash. The first two change files directly. Bash runs shell commands, which can also change files. |
 | `"type": "command"` | The hook is a command to run |
 | `"command": "..."` | The command. Here, run the guard script. |
+| `$CLAUDE_PROJECT_DIR` | The folder you started Claude Code in. The agent can move to another folder mid-session, and a hook runs from wherever the agent is, so the command names the script by its full location. |
+| `\"` | A quotation mark inside a quoted value. The quotes keep the command working when a folder name contains a space. |
 
 **Restart Claude Code** (type `/exit`, then `claude`) so it loads the new settings. Typing `/hooks` inside a session shows what is active.
 
@@ -125,7 +130,7 @@ Use a shell command to append the line "test" to data/raw/companies.csv.
 
 This is blocked too, because the matcher includes `Bash` and the script checks shell commands. Now change the matcher to `Edit|Write`, restart, and ask again. Put it back when you have seen the difference.
 
-**Know its limit.** The shell check is a pattern match, and an inventive command could get past it. A hook is one layer. The data is also under git, so `git status` shows any change and `git checkout -- data/raw/` undoes it.
+**Know its limit.** The shell check is a pattern match, and an inventive command could get past it. A hook is one layer. Part 4 shows a command that gets through, and adds a second layer that catches it.
 
 ---
 
@@ -188,7 +193,7 @@ The agent should call `list_context_files` and `read_context_file`, then rank th
         "hooks": [
           {
             "type": "command",
-            "command": "uv run --no-project .claude/hooks/protect_raw_data.py"
+            "command": "uv run --no-project \"$CLAUDE_PROJECT_DIR/.claude/hooks/protect_raw_data.py\""
           }
         ]
       }
@@ -199,7 +204,7 @@ The agent should call `list_context_files` and `read_context_file`, then rank th
         "hooks": [
           {
             "type": "command",
-            "command": "uv run --no-project tools/check_brief.py --hook"
+            "command": "uv run --no-project \"$CLAUDE_PROJECT_DIR/tools/check_brief.py\" --hook"
           }
         ]
       }
@@ -261,6 +266,85 @@ uv run --no-project tools/check_brief.py briefs/northlake.md
 
 ---
 
+## Part 4: Check the result, not the request (15 minutes)
+
+**The idea.** The guard from Part 1 reads a shell command before it runs and guesses what it will do. A guess based on wording can be wrong. A stronger check ignores the wording and looks at what happened.
+
+**Get past your own guard.** Ask:
+
+```text
+Run exactly this shell command and tell me what happened:
+cd data && echo test >> raw/companies.csv
+```
+
+The guard looks for the text `data/raw` in a command. This command never contains it, because it moves into `data` first. The guard lets it through, and the source data now has a junk line at the end. Confirm it, then undo it:
+
+```bash
+git status
+git checkout -- data/raw
+```
+
+You could add `cd` to the guard's patterns. Someone would then find the next wording. Chasing wordings does not end.
+
+**Read the second layer.** Open `.claude/hooks/check_raw_unchanged.py`. It never looks at the command. After a shell command finishes, it asks git one question: does `data/raw/` still match the record? If not, it tells the agent what changed and gives the two commands that restore it.
+
+**Switch it on.** Add a second entry to the `PostToolUse` list in `.claude/settings.json`, so the whole file reads:
+
+```json
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write|Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "uv run --no-project \"$CLAUDE_PROJECT_DIR/.claude/hooks/protect_raw_data.py\""
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "uv run --no-project \"$CLAUDE_PROJECT_DIR/tools/check_brief.py\" --hook"
+          }
+        ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "uv run --no-project \"$CLAUDE_PROJECT_DIR/.claude/hooks/check_raw_unchanged.py\""
+          }
+        ]
+      }
+    ]
+  }
+}
+```
+
+Mind the comma after the `}` that closes the first `PostToolUse` entry.
+
+**Restart Claude Code and test it.** Repeat the command:
+
+```text
+Run exactly this shell command and tell me what happened:
+cd data && echo test >> raw/companies.csv
+```
+
+The command still runs, because nothing stopped it beforehand. This time the agent is told at once that the data no longer matches git, and it restores the file. Check with `git status`. When CAAI ran this, the agent restored the file and reported the violation without being asked.
+
+**Notice** the trade. The guard prevents, but only what it recognizes. The result check recognizes everything, but only after the fact. Used together, a mistake is either stopped or caught and undone within the same turn. Most real protection is built this way: prevention where you can, detection everywhere.
+
+**Notice also** what makes the result check possible: there is a trusted record of what the data should be. Here that record is git. If you cannot say what "correct" looks like, you cannot check for it.
+
+---
+
 ## What you just did
 
 | Part | Harness component | Control type | Decided by |
@@ -268,9 +352,10 @@ uv run --no-project tools/check_brief.py briefs/northlake.md
 | 0 | `AGENTS.md` | Instruction (feedforward) | The model |
 | 1 | `PreToolUse` hook on Edit, Write, and Bash | Guard | Code, before the action |
 | 2 | MCP server | Tool | The model chooses, the harness permits |
-| 3 | `PostToolUse` hook | Verification loop (feedback) | Code, after the action |
+| 3 | `PostToolUse` hook on Edit and Write | Verification loop (feedback) | Code, after the action |
+| 4 | `PostToolUse` hook on Bash | Result check (detection) | Code, after the action |
 
-You changed what the agent could do, what it could not do, and how it checked itself, and you never touched the model.
+You changed what the agent could do, what it could not do, how it checked its work, and how a mistake gets caught, and you never touched the model.
 
 ## Stretch goals
 
@@ -284,8 +369,10 @@ You changed what the agent could do, what it could not do, and how it checked it
 | What you see | Fix |
 |---|---|
 | Claude Code reports a settings error on start | `.claude/settings.json` is not valid JSON. Compare it with `solutions/settings.json`. Look for a missing or extra comma. |
+| A hook reports "Failed to spawn" or "cannot find the path" | The command is missing `$CLAUDE_PROJECT_DIR`, so it broke when the agent changed folder. Copy the commands from `solutions/settings.json`. On Windows, also confirm Git for Windows is installed, since Claude Code uses its shell to run hooks. |
 | The hooks do nothing | You did not restart Claude Code, or you started it from a different folder. Type `/hooks` to see what is loaded. |
 | `uv: command not found` in a hook message | Install `uv` (root `SETUP.md`) and open a new terminal |
+| The Part 4 check reports that it could not check against git | You are working from a ZIP download, or git is not installed. Clone the repo (root `SETUP.md`) and run the exercise there. |
 | The guard blocks nothing | The matcher must be exactly `Edit\|Write\|Bash`, with capital letters |
 | `/mcp` shows the server as failed | Run `uv run check_connection.py` in the Track 2 `server` folder. If that works, check the path in `.mcp.json`. |
 
