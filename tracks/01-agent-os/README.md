@@ -75,7 +75,7 @@ Do not write these files from a blank page. The method is the same for every lay
   starter/               the folder you copy and make your own
   examples/              a filled-in Chief of Staff identity and skill
   exercises/             a worksheet for mapping your work to the layers
-  tool-guides/           Claude (the default), ChatGPT, Gemini, and other tools that read AGENTS.md
+  tool-guides/           Claude (the default), ChatGPT, Gemini, OpenClaw, Hermes Agent, and other tools that read AGENTS.md
 ```
 
 ## Rules of thumb from the source

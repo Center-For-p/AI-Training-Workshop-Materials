@@ -86,6 +86,7 @@ cd ../../..
 | **Codex** | OpenAI's terminal agent | Your own paid ChatGPT plan or API account | Tracks 1 and 2, and Track 3 as a second harness |
 | **Gemini app** | Google's chat app | Your own Google account | Track 1 (Option A) |
 | **Gemini CLI** | Google's terminal agent | See the access note in the Gemini guides | Tracks 1 and 2, and Track 3 as a second harness |
+| **OpenClaw, Hermes Agent** | Open source agents that run on your computer with a model you supply | Your own model account. Read the safety note in the Track 1 tool guide first. | Tracks 1 and 2 |
 
 **Install Claude Desktop and Claude Code.** Together they cover every exercise in the repo. The OpenAI and Google tools are optional. They matter for one reason: the files you build should work in any of them, and trying a second tool is how you find out.
 

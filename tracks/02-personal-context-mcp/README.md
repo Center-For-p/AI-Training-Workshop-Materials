@@ -28,7 +28,7 @@ This is Layer 2 (Context) and Layer 5 (Connections) of the Agent OS from Track 1
   app-path/              Step 1, App path: an interviewer agent does the drafting
   sample-portfolio/      A fictional MBA's finished portfolio, used for testing
   server/                Step 2: the MCP server, explained line by line
-  client-configs/        Step 2: connecting Claude Desktop, Claude Code, Codex, Gemini CLI, ChatGPT
+  client-configs/        Step 2: connecting Claude Desktop, Claude Code, and other tools
 ```
 
 ---
@@ -106,6 +106,7 @@ Read `server/README.md`. It walks through `server.py` section by section in plai
 | Claude Code | `client-configs/claude-code.md` | Easy. One command. |
 | Codex (OpenAI) | `client-configs/codex.md` | Easy. One command. Needs your own OpenAI account. |
 | Gemini CLI (Google) | `client-configs/gemini-cli.md` | Easy. One command. Read the access note first. |
+| OpenClaw or Hermes Agent | `client-configs/openclaw-and-hermes.md` | Moderate. Not tested by CAAI. Read the safety note first. |
 | ChatGPT | `client-configs/chatgpt.md` | Harder. Needs a paid workspace plan and a tunnel. Read the guide before you decide. |
 
 Start with Claude Desktop or Claude Code. Both run the server privately on your laptop, and both are covered by the University's Claude license. Codex and Gemini CLI also run it privately on your laptop.
