@@ -1,0 +1,31 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# The secret part of your server's web address. Never commit this.
+.url-secret
+
+# Your real context portfolio. The sample portfolio is committed; yours should
+# live outside this repo or in one of these ignored folders.
+my-portfolio/
+my-agentos/
+private/
+
+# Local tool settings and secrets
+.env
+.claude/settings.local.json
+.DS_Store
+Thumbs.db
+
+# Binaries do not belong in this repo
+*.zip
+*.pptx
+*.pdf
+
+# Work you produce during the Track 3 starter exercise
+tracks/03-harness-engineering/starter-exercise/.mcp.json
+tracks/03-harness-engineering/starter-exercise/HARNESS_LOG.md
+tracks/03-harness-engineering/starter-exercise/briefs/*.md
+!tracks/03-harness-engineering/starter-exercise/briefs/README.md

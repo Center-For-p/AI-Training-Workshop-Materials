@@ -1,0 +1,41 @@
+# AGENTS.md
+# Repository guide for AI coding agents
+# Keep this file under 60 lines. Specific beats complete.
+# Last updated: [DATE]
+
+## Project Overview
+[2-3 sentences: what this codebase does, the primary language/framework, and the most important architectural fact an agent needs to know immediately.]
+
+## Architecture
+- **Structure:** [e.g., monorepo / microservices / MVC / layered architecture]
+- **Entry points:** [e.g., `src/main.py`, `app/index.ts`]
+- **Key directories:**
+  - `[dir]/`: [what lives here]
+  - `[dir]/`: [what lives here]
+  - `[dir]/`: [what lives here]
+
+## Coding Standards
+- [Language version and key style rule]
+- [Naming convention: E.g., snake_case for Python, camelCase for JS]
+- [Import organization rule]
+- [Error handling pattern: E.g., always use Result types, never bare except]
+
+## Testing
+- **Run tests:** `[command]`
+- **Test location:** `[path/]`
+- **Convention:** [e.g., one test file per source file, tests must cover happy path + one error case]
+
+## Hard Rules: Never Violate Without Explicit Instruction
+- NEVER modify files in `[critical path]/`
+- NEVER commit directly to `main` or `production` branches
+- NEVER remove existing tests: Fix or replace them
+- NEVER add new dependencies without updating `[requirements.txt / package.json]`
+- [Add your own based on your project's failure history]
+
+## Before Submitting Any Change
+1. Run `[test command]`: All tests must pass
+2. Run `[lint command]`: Zero new errors
+3. Confirm you have NOT modified files listed under Hard Rules above
+
+## When You're Uncertain
+State your uncertainty explicitly. Present 2-3 options with tradeoffs. Do NOT guess and proceed.

@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "personal-context": {
+      "type": "stdio",
+      "command": "uv",
+      "args": [
+        "--directory",
+        "../../02-personal-context-mcp/server",
+        "run",
+        "server.py"
+      ]
+    }
+  }
+}
