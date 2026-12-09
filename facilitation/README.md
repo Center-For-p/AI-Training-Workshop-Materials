@@ -1,6 +1,16 @@
 # Facilitation materials
 
-Session scripts, handouts, and rubrics for running Track 1 and Track 3 as live workshops. Fellows working through the tracks on their own do not need this folder.
+Session scripts, handouts, and rubrics for teaching the tracks to other people.
+
+## How this folder fits the plan
+
+The CAAI Fellows are the test case for this material, and the work happens in two phases.
+
+**Phase 1: fellows build.** Each fellow works through the tracks alone or in the fellows' own sessions, and builds a real Agent OS, a real context portfolio, and a modified harness. You do not need this folder for Phase 1.
+
+**Phase 2: fellows teach.** Fellows share what they built and run the tracks as workshops for the school and for other MBA students. This folder is for Phase 2.
+
+Phase 1 is also the test of the material. While you build, keep a list of every step that confused you, every instruction that did not match your screen, and every question you had to ask. That list is the most useful thing you can bring to Phase 2, because the people you teach will hit the same spots.
 
 ## What is here
 
@@ -13,23 +23,25 @@ facilitation/
     session-01-handout.md              One page: the seven layers
     session-02-handout.md              One page: build day reference
     demo-rubric.md                     Presentation guide and scoring rubric
+  personal-context-mcp/      for Track 2
+    facilitator-guide.md               One session: draft, serve, connect (120 min)
   harness-engineering/       for Track 3
-    (the same six files)
+    (the same six files as agent-os)
 ```
+
+In the scripts, "fellow" means the person running the session and "student" means whoever is in the room.
 
 ## Where these came from
 
-These were written in May 2026 for an earlier format: two separate three-session workshop series in which fellows taught other students. In December 2026 the repo was reorganized around self-serve tracks for the fellows themselves. The scripts were kept because the talking points, coaching notes, and discussion prompts are still good.
-
-What was updated: file paths, tool names, the source links, and one benchmark claim that could not be traced to a primary source. What was not rewritten: the session flow and the scripts themselves.
+The Track 1 and Track 3 scripts were written in May 2026 and revised in December 2026. The session flow and talking points are the originals. File paths, tool names, and source links were brought up to date. Every statement attributed to a named author was checked against that author's article in December 2026, and statements the articles do not support were removed or reworded. The Track 2 guide is new.
 
 ## Before you run a session
 
 - **Do the track yourself first.** You cannot coach what you have not built.
-- **The scripts predate the current track content.** Session 02 of each series points at a build guide. Use the current `build-guide.md` in the matching track, and for Track 3 run the `starter-exercise/` before the build guide.
-- **There is no facilitation material for Track 2 yet.** The track README is written to be followed alone or projected in a room.
-- **The scripts say "students."** Read that as whoever is in the room.
+- **Use the current track content.** Session 02 of each series follows the `build-guide.md` in the matching track. For Track 3, run the `starter-exercise/` before the build guide.
+- **Teach with Claude.** The University of Chicago's enterprise license covers it, and every exercise was run with it. Guides for OpenAI and Google tools are in each track for people who bring their own.
+- **Check setup ahead of time.** Send the root `SETUP.md` to participants a few days before a build session. Setup problems in the room cost more time than anything else.
 
-## Gaps to know about
+## What these scripts do not include
 
-The original scripts refer to slides, readings, and a Session 03 handout that were never written. Nothing in this folder depends on them.
+There are no slides and no assigned readings. The scripts are written to be delivered from a whiteboard or a shared screen showing the repo.

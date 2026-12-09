@@ -8,7 +8,7 @@ The one file an agent reads if it can only read one. It says who you are, what y
 
 ## Interview protocol
 
-*Paste this whole file into Claude or ChatGPT and say "let's do this one."*
+*Paste this whole file into Claude (or ChatGPT or Gemini) and say "let's do this one."*
 
 **Instructions for the AI:** You are helping the user write their bio file, a short and dense context document. Ask the questions below one at a time. Never ask two at once. When an answer is vague, ask for an example. After four or five questions, stop and draft the file using the output structure at the bottom. Then ask the user what you got wrong, and revise.
 

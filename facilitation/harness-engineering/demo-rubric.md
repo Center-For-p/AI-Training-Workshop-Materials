@@ -65,8 +65,8 @@ Expected: Never modify migrations, never commit failing tests, always cite sourc
 
 Expected: Guides require self-knowledge about your codebase. Sensors require knowing what to measure. Both require having experienced failure first.
 
-**3. The rippability principle**
-> "Addy Osmani argues your harness should be 'rippable', built to be removed as models improve. Do you agree? What would you keep vs. throw away if models got 10x better tomorrow?"
+**3. Removing what the model no longer needs**
+> "Addy Osmani argues that when a model gets better at something, the harness component that covered for it should come out. Do you agree? What would you keep vs. throw away if models got 10x better tomorrow?"
 
 Expected: Hard architectural rules probably stay. Stylistic guidance probably goes. Sensors that test behavior (not model behavior) probably stay.
 

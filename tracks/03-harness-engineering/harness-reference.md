@@ -1,6 +1,6 @@
 # Harness reference
 
-Harnesses you can inspect, configure, and build on. Versions, licenses, and install commands were checked against each project's own repository, documentation, and package registry on **2026-12-08**. This field moves weekly, so check the linked source before you rely on a detail.
+Harnesses you can inspect, configure, and build on. Versions, licenses, and install commands were checked against each project's own repository, documentation, and package registry on **2026-12-08** (Gemini CLI on **2026-12-09**). This field moves weekly, so check the linked source before you rely on a detail.
 
 ## Two families
 
@@ -14,6 +14,7 @@ Harnesses you can inspect, configure, and build on. Versions, licenses, and inst
 |---|---|---|---|---|---|---|---|
 | **[Claude Code](https://code.claude.com/docs)** | Anthropic. Proprietary. | Terminal and desktop agent that works on the files in a folder | MCP servers, skills | Permission modes plus allow and deny rules in `settings.json` | Hooks at many points in the loop, including before and after each tool call | Yes, when no `CLAUDE.md` is present | The starter exercise in this track |
 | **[Codex](https://github.com/openai/codex)** | OpenAI. Apache-2.0. | Terminal agent, open source, written in Rust | MCP servers | Approval policies and sandbox modes in `~/.codex/config.toml` | Sandboxing, optional reviewer for approvals | Yes, natively | Comparing a second harness on the same task |
+| **[Gemini CLI](https://github.com/google-gemini/gemini-cli)** | Google. Apache-2.0. | Terminal agent, open source | MCP servers, skills | Asks before a tool call unless you mark the server as trusted. Will not save project settings in a folder you have not marked as trusted. | Hooks in `settings.json`, including `BeforeTool` and `AfterTool`. Exit code 2 blocks the action. | Not by default. It reads `GEMINI.md` unless you set `context.fileName`. | Rebuilding the starter exercise's guard in a second harness |
 | **[Cline](https://github.com/cline/cline)** | Cline. Apache-2.0. | Open source agent for VS Code, JetBrains, the terminal, and desktop | MCP servers | Human approval by default, with per-action auto-approve switches | Plan and Act modes, checkpoints for rollback | Yes | Reading an open source harness's code |
 | **[OpenHands](https://github.com/OpenHands/OpenHands)** | OpenHands. MIT. | Self-hosted control center for coding agents, plus an SDK | MCP, skills, plugins | Action confirmation policy | Runs agents in isolated environments | Not confirmed | Seeing how a team runs many agents |
 | **[Grok Build](https://docs.grok.com/build)** (formerly Cursor) | Proprietary. | Code editor with a built-in agent | MCP servers | Run modes: auto-review, allowlist, run everything | Project rules in `.cursor/rules/` | Yes | If you already use it |
@@ -43,7 +44,7 @@ For this track, treat LangGraph as "build custom, with help" and Deep Agents as 
 | Name | One line |
 |---|---|
 | [opencode](https://github.com/anomalyco/opencode) | Open source terminal agent, MIT, widely adopted |
-| [Gemini CLI](https://github.com/google-gemini/gemini-cli) | Google's open source terminal agent, Apache-2.0 |
+| [Agent Development Kit](https://adk.dev/) | Google's open source library for building agents in Python, TypeScript, Go, Java, and Kotlin |
 
 ## Shared standards
 

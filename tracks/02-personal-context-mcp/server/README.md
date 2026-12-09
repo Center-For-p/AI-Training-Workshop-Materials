@@ -16,7 +16,7 @@ This folder holds a working MCP server in one Python file of under 300 lines, mo
 
 **A server is a program that waits to be asked.** It does nothing on its own. An AI tool connects, asks a question, gets an answer.
 
-**MCP is the shared language.** The Model Context Protocol is an open standard for how an AI tool asks an outside program for data or actions. Because Claude, ChatGPT, Codex and most other agent tools speak it, you write the server once.
+**MCP is the shared language.** The Model Context Protocol is an open standard for how an AI tool asks an outside program for data or actions. Because Claude, ChatGPT, Codex, Gemini CLI and most other agent tools speak it, you write the server once.
 
 **A tool is one thing the AI is allowed to ask for.** This server offers three, and all three only read.
 
@@ -53,7 +53,7 @@ Open the file next to this page. It has six numbered sections.
 | Who starts it | The AI app on your laptop starts it for you | You start it in a terminal |
 | How the AI reaches it | Directly, inside your computer | Through a web address |
 | Leaves your machine? | No | Yes, once you open a tunnel |
-| Used by | Claude Desktop, Claude Code | ChatGPT |
+| Used by | Claude Desktop, Claude Code, Codex, Gemini CLI | ChatGPT |
 
 In web mode there is no login screen, so the server puts a long random string in its web address and saves it in a file called `.url-secret`. Only someone with the full address can reach your files. Treat the address like a password.
 

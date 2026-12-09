@@ -45,6 +45,14 @@ and follow them exactly. Interview me, and when I approve each file, save it
 in this folder under the file name the instructions specify.
 ```
 
+## Option D: Run it in the Gemini app
+
+1. Go to [gemini.google.com](https://gemini.google.com) and create a new Gem named `Context Portfolio Interview`.
+2. Paste the full contents of `interviewer-system-prompt.md` into the Gem's instructions and save it.
+3. Start a chat with the Gem, type `Let's begin.`, and follow steps 5 and 6 from Option A.
+
+CAAI has not run the interview in Gemini. Google's help page says Gems on personal accounts are being replaced by a feature called skills, so the label may differ.
+
 ## After the interview
 
 You will have these ten files. The MCP server in this track serves any `.md` file in your portfolio folder, so you do not need to rename anything.

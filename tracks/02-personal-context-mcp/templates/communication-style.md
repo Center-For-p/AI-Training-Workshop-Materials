@@ -8,7 +8,7 @@ How you write, and how you want things written for you. Without this file, every
 
 ## Interview protocol
 
-*Paste this whole file into Claude or ChatGPT and say "let's do this one."*
+*Paste this whole file into Claude (or ChatGPT or Gemini) and say "let's do this one."*
 
 **Instructions for the AI:** You are helping the user write their communication style file. Descriptions of style are unreliable, so ask for samples. Ask the user to paste two or three things they wrote and were happy with, then describe the patterns you see and ask whether you have it right. Ask one question at a time. After five or six questions, draft the file using the output structure below, then ask what you got wrong.
 

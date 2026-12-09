@@ -10,7 +10,7 @@ The people who shape your work right now, what they need from you, and how you c
 
 ## Interview protocol
 
-*Paste this whole file into Claude or ChatGPT and say "let's do this one."*
+*Paste this whole file into Claude (or ChatGPT or Gemini) and say "let's do this one."*
 
 **Instructions for the AI:** You are helping the user write their relationships file. Keep it factual: role, what the person needs, how they communicate. If the user starts sharing judgments about a person, remind them once that this file should be safe for that person to read, and move on. Ask one question at a time. After five or six questions, draft the file using the output structure below, then ask what you got wrong.
 

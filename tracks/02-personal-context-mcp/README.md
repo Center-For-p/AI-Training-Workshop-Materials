@@ -1,6 +1,6 @@
 # Track 2: Personal Context Audit and Engine with MCP
 
-**Time:** about 3 hours across two sittings. **You will leave with:** a portfolio of context files about you, and a small server on your laptop that lets Claude and ChatGPT read them on demand.
+**Time:** about 3 hours across two sittings. **You will leave with:** a portfolio of context files about you, and a small server on your laptop that lets Claude and other AI tools read them on demand.
 
 ## The problem this solves
 
@@ -28,7 +28,7 @@ This is Layer 2 (Context) and Layer 5 (Connections) of the Agent OS from Track 1
   app-path/              Step 1, App path: an interviewer agent does the drafting
   sample-portfolio/      A fictional MBA's finished portfolio, used for testing
   server/                Step 2: the MCP server, explained line by line
-  client-configs/        Step 2: connecting Claude Desktop, Claude Code, ChatGPT
+  client-configs/        Step 2: connecting Claude Desktop, Claude Code, Codex, Gemini CLI, ChatGPT
 ```
 
 ---
@@ -47,7 +47,7 @@ Pick one path. Both end with a folder of markdown files.
 ### DIY path
 
 1. **Audit.** Work through `interview-protocols/01-context-audit.md`. It shows you what you keep re-explaining to AI and which file each item belongs in.
-2. **Draft.** Follow `interview-protocols/02-drafting-interview.md`. You paste a template into Claude or ChatGPT, it interviews you, it drafts the file, and you correct it.
+2. **Draft.** Follow `interview-protocols/02-drafting-interview.md`. You paste a template into Claude (or ChatGPT or Gemini), it interviews you, it drafts the file, and you correct it.
 3. **Save.** Put the finished files in a folder outside this repo, such as `~/context-portfolio/`.
 
 The six templates:
@@ -104,9 +104,11 @@ Read `server/README.md`. It walks through `server.py` section by section in plai
 |---|---|---|
 | Claude Desktop | `client-configs/claude-desktop.md` | Easy. Edit one settings file. |
 | Claude Code | `client-configs/claude-code.md` | Easy. One command. |
+| Codex (OpenAI) | `client-configs/codex.md` | Easy. One command. Needs your own OpenAI account. |
+| Gemini CLI (Google) | `client-configs/gemini-cli.md` | Easy. One command. Read the access note first. |
 | ChatGPT | `client-configs/chatgpt.md` | Harder. Needs a paid workspace plan and a tunnel. Read the guide before you decide. |
 
-Start with Claude Desktop or Claude Code. Both run the server privately on your laptop.
+Start with Claude Desktop or Claude Code. Both run the server privately on your laptop, and both are covered by the University's Claude license. Codex and Gemini CLI also run it privately on your laptop.
 
 ### 2d. Switch to your own portfolio
 

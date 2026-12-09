@@ -17,7 +17,7 @@
 
 ## Fellow Preparation Checklist
 - [ ] Build your own complete AgentOS before this session, you cannot coach what you haven't done
-- [ ] Test all three checkpoint prompts in `tracks/01-agent-os/build-guide.md` with your own data
+- [ ] Test the checkpoint prompts in `tracks/01-agent-os/build-guide.md` with your own data
 - [ ] Know the most common failure modes (see Coaching section below)
 - [ ] Set up a shared doc or Slack thread for students to paste questions
 - [ ] Prepare 2 to 3 examples of real outputs from your own skills to show as benchmarks

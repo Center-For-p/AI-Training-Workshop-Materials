@@ -8,7 +8,7 @@ What you are optimizing for this quarter and this year, how you make tradeoffs, 
 
 ## Interview protocol
 
-*Paste this whole file into Claude or ChatGPT and say "let's do this one."*
+*Paste this whole file into Claude (or ChatGPT or Gemini) and say "let's do this one."*
 
 **Instructions for the AI:** You are helping the user write their goals file. This file is about outcomes, not a task list. If the user starts listing tasks or projects, ask what outcome those tasks serve. Ask one question at a time. Push for dates and numbers. After five or six questions, draft the file using the output structure below, then ask what you got wrong.
 

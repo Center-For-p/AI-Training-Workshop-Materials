@@ -68,7 +68,7 @@ This is the most important prompt. Make sure multiple students answer. The ratch
 Expected: Most beginners over-index on guides because they're easier to write. Sensors require wiring. But sensors are what scale, guides don't catch what you didn't anticipate.
 
 **Prompt 4: The Rippability Question**
-> "Addy Osmani argues harnesses should be 'rippable', built to be removed as models improve. If next year's models were dramatically better, what would you remove from your harness first? What would you keep?"
+> "Addy Osmani argues that when a model gets better at something, the harness component that covered for it should come out. If next year's models were dramatically better, what would you remove from your harness first? What would you keep?"
 
 Expected: Stylistic rules go first. Hard architectural rules and human checkpoints stay. The insight: harness engineering distinguishes between compensating for current model limitations vs. encoding permanent organizational values.
 

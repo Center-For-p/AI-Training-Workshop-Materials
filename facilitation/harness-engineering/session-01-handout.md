@@ -46,11 +46,11 @@ The gap between what today's models can do and what you see them doing is largel
 
 ## Three Key Principles
 
-**1. Keep quality left**: Review plans before code. An impact map costs nothing to review; bad code costs hours to rewrite.
+**1. Keep quality left**: Review the plan before the code. A wrong plan is cheaper to fix than wrong code.
 
 **2. The ratchet**: Every agent mistake is a permanent signal. Every rule in AGENTS.md should be traceable to a real failure.
 
-**3. Rippability**: Build your harness to be removable. As models improve, some rules become obsolete. Design for that.
+**3. Take out what the model no longer needs**: As models improve, some rules become obsolete. Remove them.
 
 ---
 

@@ -129,6 +129,6 @@ Before you build, price these in. Each is something an existing harness already 
 ## Sources
 
 - Birgitta Böckeler, [Harness Engineering for Coding Agent Users](https://martinfowler.com/articles/harness-engineering.html). Guides and sensors, and the layering of a user's harness on a tool's built-in one.
-- Addy Osmani, [Agent Harness Engineering](https://addyosmani.com/blog/agent-harness-engineering/). The ratchet, and building a harness so it can be removed.
+- Addy Osmani, [Agent Harness Engineering](https://addyosmani.com/blog/agent-harness-engineering/). Treating every agent mistake as a permanent signal, and removing harness components once a model no longer needs them.
 - Vivek Trivedy, [The Anatomy of an Agent Harness](https://www.langchain.com/blog/the-anatomy-of-an-agent-harness) and [Improving Deep Agents with Harness Engineering](https://www.langchain.com/blog/improving-deep-agents-with-harness-engineering) (LangChain). The equation, and the Terminal Bench 2.0 result.
 - Marco Rizzi, [Structured Workflows for AI-Assisted Development](https://developers.redhat.com/articles/2026/04/07/harness-engineering-structured-workflows-ai-assisted-development) (Red Hat). The impact map and the two phase workflow.

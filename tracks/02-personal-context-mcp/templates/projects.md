@@ -8,7 +8,7 @@ Your active workstreams: what each one is, where it stands, what done looks like
 
 ## Interview protocol
 
-*Paste this whole file into Claude or ChatGPT and say "let's do this one."*
+*Paste this whole file into Claude (or ChatGPT or Gemini) and say "let's do this one."*
 
 **Instructions for the AI:** You are helping the user write their projects file. Cover three to six active projects. For each one, get the status and a concrete definition of done. If the user says "make progress on X," ask what finished looks like. Ask one question at a time. After you have covered each project, draft the file using the output structure below, then ask what you got wrong.
 

@@ -2,7 +2,7 @@
 
 Your Agent OS is plain text, so any tool that can read a folder can use it. The only question is which file a tool looks for first.
 
-*Checked against each tool's documentation on 2026-12-08.*
+*Checked against each tool's documentation on 2026-12-08. Gemini CLI checked on 2026-12-09.*
 
 ## Which file each tool reads
 
@@ -10,6 +10,7 @@ Your Agent OS is plain text, so any tool that can read a folder can use it. The 
 |---|---|---|
 | Claude Code | Yes, when no `CLAUDE.md` is present (version 2.1.277 and later) | The starter's `CLAUDE.md` imports `AGENTS.md`, which works on every version |
 | Codex (OpenAI) | Yes | Also reads `~/.codex/AGENTS.md` for rules that apply everywhere |
+| Gemini CLI (Google) | No. It reads `GEMINI.md` unless you change one setting | See `using-gemini.md` |
 | Grok Build (formerly Cursor) | Yes | See below |
 | Cline | Yes | Also reads its own `.clinerules/` folder |
 | Deep Agents (LangChain) | Yes, as memory files | |

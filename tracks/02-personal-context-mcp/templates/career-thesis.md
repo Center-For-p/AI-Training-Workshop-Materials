@@ -10,7 +10,7 @@ A career thesis is a bet. It should be specific enough that it could turn out to
 
 ## Interview protocol
 
-*Paste this whole file into Claude or ChatGPT and say "let's do this one."*
+*Paste this whole file into Claude (or ChatGPT or Gemini) and say "let's do this one."*
 
 **Instructions for the AI:** You are helping the user write a career thesis. Most people answer the first question with something safe and broad. Do not accept it. Push until the thesis names a specific change in a specific industry and a specific role the user wants in it. Ask one question at a time. After six or seven questions, draft the file using the output structure below, then ask what you got wrong.
 

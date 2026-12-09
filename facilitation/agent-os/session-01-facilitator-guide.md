@@ -39,7 +39,7 @@ Say something like:
 
 > "That's the adoption problem we're solving today. The issue isn't the tool. The issue is that most people use AI reactively, you paste something in, you get something out, and then the next conversation starts from zero. There's no system. No memory. No version of you baked in.
 >
-> What Nufar Gaspar and Nathaniel Whittemore laid out in a recent episode of The AI Daily Brief is a different model, the idea that you can build a portable operating system for yourself that travels across any tool, any model, any workflow. That's what we're building in this workshop series."
+> What Nufar Gaspar lays out in 'Build Your Agent Operating System' is a different model, the idea that you can build a portable operating system for yourself that travels across any tool, any model, any workflow. That's what we're building in this workshop series."
 
 ---
 
@@ -234,4 +234,4 @@ This is a real constraint for many industries. Frame the AgentOS as a personal p
 Good question to take seriously. Don't paste anything into a consumer AI tool that you wouldn't put in an email. For enterprise use cases, look at the data handling policies of each platform. Booth-provided and enterprise accounts have different data terms than personal ones, so check which account you are signed in to.
 
 **"Can I build this for my team, not just myself?"**
-Yes: And that's actually where the compound returns get interesting. A team AgentOS shares a context layer and skill library, with each person maintaining their own identity layer. That's what EnterpriseClaw (from the original Nufar Gaspar program) covers, out of scope for this workshop but worth knowing exists.
+Yes: And that's actually where the compound returns get interesting. A team AgentOS shares a context layer and skill library, with each person maintaining their own identity layer. That is out of scope for this workshop.

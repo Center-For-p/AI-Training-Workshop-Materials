@@ -2,7 +2,7 @@
 
 One-time setup for all three tracks. Allow 20 minutes.
 
-*Install commands checked against each tool's own documentation on 2026-12-08.*
+*Install commands checked against each tool's own documentation on 2026-12-09.*
 
 ## What you are installing, and why
 
@@ -76,20 +76,22 @@ cd ../../..
 
 ## Step 6: Choose and install an agent tool
 
-You need one. Pick by how you like to work.
+**Claude is the default for these tracks.** The University of Chicago has an enterprise Claude license, so sign in with your UChicago account. Every guide in this repo is written for Claude first, and every exercise has been run with it.
 
-| Tool | What it is | Cost | Works for |
+| Tool | What it is | Access | Works for |
 |---|---|---|---|
-| **Claude Desktop or claude.ai** | A chat app with Projects | Free plan available | Track 1 (Option A), Track 2 |
-| **Claude Code** | An agent in your terminal that reads and writes files in a folder | Needs a paid Claude plan or an API account | All three tracks. **Required for the Track 3 exercise.** |
-| **ChatGPT** | A chat app with Projects | Free plan available | Track 1 (Option A). Track 2 needs a workspace plan. |
-| **Codex** | OpenAI's terminal agent | Needs a paid ChatGPT plan or an API account | Tracks 1 and 3 as a second harness |
+| **Claude Desktop or claude.ai** (default) | A chat app with Projects | UChicago enterprise license | Track 1 (Option A), Track 2 |
+| **Claude Code** (default) | An agent in your terminal that reads and writes files in a folder | Sign in with the same UChicago account. If it is not enabled for you, tell CAAI. | All three tracks. **Required for the Track 3 exercise.** |
+| **ChatGPT** | OpenAI's chat app with Projects | Your own account. A free plan exists. | Track 1 (Option A). Track 2 needs a workspace plan. |
+| **Codex** | OpenAI's terminal agent | Your own paid ChatGPT plan or API account | Tracks 1 and 2, and Track 3 as a second harness |
+| **Gemini app** | Google's chat app | Your own Google account | Track 1 (Option A) |
+| **Gemini CLI** | Google's terminal agent | See the access note in the Gemini guides | Tracks 1 and 2, and Track 3 as a second harness |
 
-**Our recommendation:** install Claude Desktop and Claude Code. Together they cover every exercise in the repo.
+**Install Claude Desktop and Claude Code.** Together they cover every exercise in the repo. The OpenAI and Google tools are optional. They matter for one reason: the files you build should work in any of them, and trying a second tool is how you find out.
 
 ### Claude Desktop
 
-Download it from [claude.ai/download](https://claude.ai/download) and sign in.
+Download it from [claude.ai/download](https://claude.ai/download) and sign in with your UChicago account.
 
 ### Claude Code
 
@@ -110,15 +112,18 @@ claude --version
 claude
 ```
 
-The first run walks you through signing in. Type `/exit` to leave.
+The first run walks you through signing in. Use your UChicago account. Type `/exit` to leave.
 
-### Codex (optional)
+### Codex and Gemini CLI (optional)
 
-Codex installs through npm, which comes with [Node.js](https://nodejs.org). If you have Node.js:
+Both install through npm, which comes with [Node.js](https://nodejs.org). If you have Node.js:
 
 ```bash
 npm install -g @openai/codex
+npm install -g @google/gemini-cli
 ```
+
+Read the access note in `tracks/01-agent-os/tool-guides/using-gemini.md` before you install Gemini CLI.
 
 ## Step 7: Install a text editor (optional but recommended)
 
@@ -126,7 +131,7 @@ Download [VS Code](https://code.visualstudio.com). To open this repo in it, choo
 
 ## Which account are you signed in to?
 
-Before you load anything personal into an AI tool, check whether you are using a personal account or one provided by Booth or an employer. They have different data terms and different rules about what you may connect. When in doubt, use a personal account for personal context and ask Booth IT before connecting university systems.
+Before you load anything into an AI tool, check which account you are signed in to. Your UChicago Claude account, a personal account, and an employer's account each have different data terms and different rules about what you may connect. Use your UChicago account for this work. Keep employer material out of it, and ask Booth IT before connecting university systems such as email or calendar.
 
 ## Troubleshooting
 

@@ -53,4 +53,3 @@ Build it once. Every agent you create inherits the entire stack.
 ## Source Material
 
 - Article: [Build Your Agent Operating System](https://nufargaspar.com/writing/build-your-agent-operating-system) by Nufar Gaspar
-- Talk: *How to Build a Personal Agentic Operating System*, The AI Daily Brief (Nufar Gaspar and Nathaniel Whittemore)

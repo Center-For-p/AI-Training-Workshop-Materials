@@ -91,13 +91,13 @@ Draw on the board:
 > "Guides are controls that anticipate the agent's behavior and try to steer it before it acts. An AGENTS.md file that says 'never modify files in migrations/' is a feedforward guide. A structured task template that specifies exactly which files may and may not change is a feedforward guide. These increase the probability of a good first attempt."
 
 **Feedback sensors:**
-> "Sensors observe after the agent acts and help it self-correct. This is where tests, linters, type checkers, and reviewer subagents live. Birgitta Böckeler makes a critical point about sensors: the most powerful ones are written specifically for LLM consumption. Not just 'test failed,' but 'HARNESS_RULE_VIOLATION: bare except clause found, Rule from AGENTS.md: always catch specific exceptions, Fix: replace with except (SpecificError, AnotherError).' The error message contains the rule, the violation, and the correction instruction. She calls this positive prompt injection via the feedback loop."
+> "Sensors observe after the agent acts and help it self-correct. This is where tests, linters, type checkers, and reviewer subagents live. Birgitta Böckeler makes a critical point about sensors: sensors are particularly powerful when their output is written for the model to read. Not just 'test failed,' but 'HARNESS_RULE_VIOLATION: bare except clause found, Rule from AGENTS.md: always catch specific exceptions, Fix: replace with except (SpecificError, AnotherError).' The error message contains the rule, the violation, and the correction instruction. She calls this a positive kind of prompt injection."
 
 **The key insight:**
 > "You need both. An agent with only feedforward guides keeps repeating the same mistakes because it never gets corrected. An agent with only feedback sensors eventually gets it right, but wastes tokens getting there and may have already taken destructive actions. The harness works when they work together."
 
 **Computational vs. Inferential:**
-> "There's a second dimension: computational vs. inferential controls. Computational controls are deterministic, tests, linters, type checkers, static analysis. They run in milliseconds, cost almost nothing, and produce reliable results. You should run these on every single change. Inferential controls use AI, a reviewer subagent, an 'LLM as judge' evaluator. They're slower, more expensive, and non-deterministic. But they can catch semantic issues that no linter could. Use them thoughtfully, maybe on every PR, not every file save."
+> "There's a second dimension: computational vs. inferential controls. Computational controls are deterministic, tests, linters, type checkers, static analysis. They are fast and they give the same answer every time. You should run these on every single change. Inferential controls use AI, a reviewer subagent, an 'LLM as judge' evaluator. They're slower, more expensive, and non-deterministic. But they can catch semantic issues that no linter could. Use them thoughtfully, maybe on every PR, not every file save."
 
 ---
 
@@ -105,7 +105,7 @@ Draw on the board:
 
 > "Software engineers who've worked in CI/CD know the principle: catch errors as early as possible. The earlier you find an issue, the cheaper it is to fix. This applies to harness engineering too, but with a twist.
 >
-> Birgitta Böckeler articulates a specific application of this: review the plan before you review the code. Marco Rizzi at Red Hat makes this concrete: his team always has the agent produce a repository impact map, 'which files will change? which won't?', before any code gets written. A human reviews that map. If the agent picked the wrong module or invented a nonexistent endpoint, you catch it here, before it writes 300 lines of wrong code.
+> Marco Rizzi at Red Hat describes a concrete version of this: the agent first produces an impact map that lists the changes it plans to make in each repository. A human reviews that map before any tasks are created. If the agent picked the wrong module or invented a nonexistent endpoint, you catch it here, before it writes 300 lines of wrong code.
 >
 > This is what 'keeping quality left' looks like for agentic coding: shift review earlier in the workflow. Don't just review the PR. Review the plan."
 
@@ -124,7 +124,7 @@ Expected answers: Wrong architecture, wrong module, wrong abstraction, structura
 >
 > Here's how Osmani describes the discipline: if the agent ships a PR with a commented-out test and he merges it by accident, that's an input. The next version of his AGENTS.md says 'never comment out tests, delete them or fix them.' The next version of his pre-commit hook greps for `.skip(` and `xit(` in the diff. The next version of his reviewer subagent flags commented-out tests as a blocker.
 >
-> Every line in a good AGENTS.md should be traceable back to a specific thing that went wrong. This is what Osmani calls 'the ratchet', the harness only ever gets tighter, never looser, unless a model improvement makes a constraint obsolete."
+> Every line in a good AGENTS.md should be traceable back to a specific thing that went wrong. This is the ratchet: the harness tightens every time the agent slips, and a rule comes out only when a model improvement makes it unnecessary."
 
 Write on board:
 ```
@@ -182,4 +182,4 @@ The concepts apply regardless of technical depth. The AGENTS.md is just markdown
 Over time, much of it automates. The first version of a harness is mostly manual: you write AGENTS.md, you run verify.sh explicitly, you review impact maps yourself. As trust builds, more of the loop becomes automated, sensors run on every commit, reviewer subagents run before every PR. The human checkpoint stays; its location in the workflow shifts earlier.
 
 **"What happens when models get better? Does the harness become obsolete?"**
-Osmani addresses this directly: He calls it the 'rippability' principle. Build your harness to be removable. As models improve, some rules in AGENTS.md become redundant, the model just knows them. But architectural hard rules, test coverage requirements, and human checkpoints for consequential decisions? Those are unlikely to disappear. Design for adaptability: make it easy to remove rules when they're no longer needed.
+Osmani addresses this directly. When a model gets better at something, he writes, the harness component that covered for it is no longer doing any work and should come out. Some rules in AGENTS.md become redundant because the model just knows them. But architectural hard rules, test coverage requirements, and human checkpoints for consequential decisions? Those are unlikely to disappear. Design for adaptability: make it easy to remove rules when they're no longer needed.
